@@ -51,7 +51,7 @@ func (a *App) Run(_ context.Context) error {
 		{Name: "Carol", Email: "carol@example.com"},
 	}
 	for i := range seeds {
-		if err := a.users.Save(&seeds[i]); err != nil {
+		if err := a.users.Create(&seeds[i]); err != nil {
 			return err
 		}
 	}

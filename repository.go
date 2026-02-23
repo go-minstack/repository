@@ -71,8 +71,8 @@ func (r *Repo[T, ID]) Count(opts ...QueryOption) (int64, error) {
 
 // ── Writes ───────────────────────────────────────────────────────────────────
 
-// Save creates a new entity in the database.
-func (r *Repo[T, ID]) Save(entity *T) error {
+// Create inserts a new entity into the database.
+func (r *Repo[T, ID]) Create(entity *T) error {
 	return r.db.Create(entity).Error
 }
 
