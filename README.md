@@ -138,15 +138,23 @@ total, err := repo.Count(repository.Where("active = ?", true))
 
 ### Base models
 
-`UuidModel` lives in the database module, not here — pick the right one for your driver:
+Two options — pick based on whether you need UUID or `uint` primary keys:
 
-| Driver | Type | Import |
-|--------|------|--------|
-| PostgreSQL | `postgres.UuidModel` | `github.com/go-minstack/postgres` |
-| MySQL | `mysql.UuidModel` | `github.com/go-minstack/mysql` |
-| SQLite | `gorm.Model` (uint) | `gorm.io/gorm` |
+**`gorm.Model` — uint primary key, works with all drivers:**
+```go
+type UserRepository struct {
+    *repository.Repository[User, uint]
+}
+```
 
-All UUID variants auto-generate the ID in Go via `BeforeCreate` — no database function required.
+**`UuidModel` — UUID primary key, driver-specific:**
+
+| Driver | Embed | ID type | Import |
+|--------|-------|---------|--------|
+| PostgreSQL | `postgres.UuidModel` | `uuid.UUID` | `github.com/go-minstack/postgres` |
+| MySQL | `mysql.UuidModel` | `mysql.UUID` | `github.com/go-minstack/mysql` |
+
+UUID variants auto-generate the ID in Go via `BeforeCreate` — no database function required.
 
 ### QueryOptions
 
