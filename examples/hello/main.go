@@ -22,11 +22,11 @@ type User struct {
 
 // UserRepository wraps the generic repository with domain-specific queries.
 type UserRepository struct {
-	*repository.Repository[User, uint]
+	*repository.Repository[User]
 }
 
 func NewUserRepository(db *gorm.DB) *UserRepository {
-	return &UserRepository{repository.New[User, uint](db)}
+	return &UserRepository{repository.NewRepository[User](db)}
 }
 
 func (r *UserRepository) FindByEmail(email string) (*User, error) {
